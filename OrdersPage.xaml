@@ -1,0 +1,354 @@
+﻿<Page x:Class="STOSystem.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#C8D6E5">
+
+    <Page.Resources>
+        <Style x:Key="TopButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Background" Value="#54A0FF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource TopButtonStyle}">
+            <Setter Property="Background" Value="#2E5A88"/>
+        </Style>
+
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="16"/>
+        </Style>
+
+        <Style x:Key="LabelTextStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Foreground" Value="#1E2A38"/>
+        </Style>
+
+        <Style x:Key="InputTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="6,2"/>
+        </Style>
+
+        <Style x:Key="InputComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,18">
+            <TextBlock Text="Замовлення"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="#1E2A38"
+                       VerticalAlignment="Center"
+                       DockPanel.Dock="Left"/>
+
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button Content="Оновити"
+                        Width="120"
+                        Style="{StaticResource TopButtonStyle}"
+                        Click="RefreshOrdersButton_Click"/>
+
+                <Button Content="Додати замовлення"
+                        Width="190"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="ToggleAddOrderButton_Click"/>
+
+                <Button Content="Редагувати"
+                        Width="130"
+                        Style="{StaticResource TopButtonStyle}"
+                        Click="EditOrderButton_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource CardBorderStyle}"
+                Margin="0,0,0,15">
+
+            <GroupBox Header="Нове замовлення"
+                      Name="AddOrderGroupBox"
+                      Visibility="Collapsed"
+                      BorderThickness="0"
+                      Background="Transparent">
+
+                <Grid Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="300"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="300"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Клієнт:" Grid.Row="0" Grid.Column="0" Style="{StaticResource LabelTextStyle}"/>
+
+                    <ComboBox Name="ClientComboBox"
+                              Grid.Row="0"
+                              Grid.Column="1"
+                              Style="{StaticResource InputComboBoxStyle}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="ClientId"
+                              SelectionChanged="ClientComboBox_SelectionChanged"/>
+
+                    <TextBlock Text="Авто:" Grid.Row="0" Grid.Column="2" Style="{StaticResource LabelTextStyle}"/>
+
+                    <ComboBox Name="CarComboBox"
+                              Grid.Row="0"
+                              Grid.Column="3"
+                              Style="{StaticResource InputComboBoxStyle}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="CarId"/>
+
+                    <TextBlock Text="Працівник:" Grid.Row="1" Grid.Column="0" Style="{StaticResource LabelTextStyle}"/>
+
+                    <ComboBox Name="EmployeeComboBox"
+                              Grid.Row="1"
+                              Grid.Column="1"
+                              Style="{StaticResource InputComboBoxStyle}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="EmployeeId"/>
+
+                    <TextBlock Text="Послуга:" Grid.Row="1" Grid.Column="2" Style="{StaticResource LabelTextStyle}"/>
+
+                    <ComboBox Name="ServiceComboBox"
+                              Grid.Row="1"
+                              Grid.Column="3"
+                              Style="{StaticResource InputComboBoxStyle}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="ServiceId"
+                              IsEditable="True"
+                              IsTextSearchEnabled="True"
+                              SelectionChanged="ServiceComboBox_SelectionChanged"/>
+
+                    <TextBlock Text="Що виконано:" Grid.Row="2" Grid.Column="0" Style="{StaticResource LabelTextStyle}"/>
+
+                    <TextBox Name="NotesTextBox"
+                             Grid.Row="2"
+                             Grid.Column="1"
+                             Grid.ColumnSpan="3"
+                             Margin="5"
+                             Height="55"
+                             Padding="6,4"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"/>
+
+                    <TextBlock Text="Сума:" Grid.Row="3" Grid.Column="0" Style="{StaticResource LabelTextStyle}"/>
+
+                    <TextBox Name="TotalPriceTextBox"
+                             Grid.Row="3"
+                             Grid.Column="1"
+                             Style="{StaticResource InputTextBoxStyle}"/>
+
+                    <TextBlock Text="Час виконання:" Grid.Row="3" Grid.Column="2" Style="{StaticResource LabelTextStyle}"/>
+
+                    <TextBox Name="DurationTextBox"
+                             Grid.Row="3"
+                             Grid.Column="3"
+                             Style="{StaticResource InputTextBoxStyle}"/>
+
+                    <TextBlock Text="Статус:" Grid.Row="4" Grid.Column="0" Style="{StaticResource LabelTextStyle}"/>
+
+                    <ComboBox Name="StatusComboBox"
+                              Grid.Row="4"
+                              Grid.Column="1"
+                              Style="{StaticResource InputComboBoxStyle}">
+                        <ComboBoxItem Content="Нове"/>
+                        <ComboBoxItem Content="В роботі"/>
+                        <ComboBoxItem Content="Виконано"/>
+                        <ComboBoxItem Content="Скасовано"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Дата початку:" Grid.Row="4" Grid.Column="2" Style="{StaticResource LabelTextStyle}"/>
+
+                    <DatePicker Name="OrderDatePicker"
+                                Grid.Row="4"
+                                Grid.Column="3"
+                                Height="30"
+                                Margin="5"/>
+
+                    <TextBlock Text="Дата завершення:" Grid.Row="5" Grid.Column="0" Style="{StaticResource LabelTextStyle}"/>
+
+                    <DatePicker Name="EndDatePicker"
+                                Grid.Row="5"
+                                Grid.Column="1"
+                                Height="30"
+                                Margin="5"/>
+
+                    <StackPanel Grid.Row="5"
+                                Grid.Column="2"
+                                Grid.ColumnSpan="2"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Margin="5,15,5,5">
+
+                        <Button Name="SaveOrderButton"
+                                Content="Зберегти"
+                                Width="150"
+                                Style="{StaticResource TopButtonStyle}"
+                                Click="AddOrderButton_Click"/>
+
+                        <Button Content="Скасувати"
+                                Width="120"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Click="CancelAddOrderButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource CardBorderStyle}">
+
+            <DataGrid Name="OrdersDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      RowHeight="46"
+                      ColumnHeaderHeight="46"
+                      FontSize="14"
+                      AlternatingRowBackground="#EEF5FF"
+                      Background="White"
+                      BorderThickness="0"
+                      GridLinesVisibility="None"
+                      HeadersVisibility="Column"
+                      HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Auto"
+                      CanUserResizeColumns="True"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow">
+
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#54A0FF"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                        <Setter Property="Padding" Value="10,6"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                    </Style>
+
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="8,4"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    </Style>
+
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="White"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#EAF4FF"/>
+                            </Trigger>
+
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#D6E9FF"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.Resources>
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID"
+                                        Binding="{Binding OrderId}"
+                                        Width="55"/>
+
+                    <DataGridTextColumn Header="Клієнт"
+                                        Binding="{Binding ClientName}"
+                                        Width="130"/>
+
+                    <DataGridTextColumn Header="Авто"
+                                        Binding="{Binding CarName}"
+                                        Width="190"/>
+
+                    <DataGridTextColumn Header="Працівник"
+                                        Binding="{Binding EmployeeName}"
+                                        Width="150"/>
+
+                    <DataGridTextColumn Header="Сума"
+                                        Binding="{Binding TotalPrice}"
+                                        Width="100"/>
+
+                    <DataGridTextColumn Header="Зарплата"
+                                        Binding="{Binding EmployeeSalary}"
+                                        Width="110"/>
+
+                    <DataGridTextColumn Header="Що виконано"
+                                        Binding="{Binding Notes}"
+                                        Width="230"/>
+
+                    <DataGridTemplateColumn Header="Статус" Width="135">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border x:Name="StatusBorder"
+                                        CornerRadius="14"
+                                        Padding="12,5"
+                                        MinWidth="95"
+                                        HorizontalAlignment="Center">
+
+                                    <TextBlock Text="{Binding Status}"
+                                               FontWeight="SemiBold"
+                                               Foreground="White"
+                                               TextAlignment="Center"
+                                               HorizontalAlignment="Center"/>
+                                </Border>
+
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Status}" Value="Нове">
+                                        <Setter TargetName="StatusBorder" Property="Background" Value="#3B82F6"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger Binding="{Binding Status}" Value="В роботі">
+                                        <Setter TargetName="StatusBorder" Property="Background" Value="#F59E0B"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger Binding="{Binding Status}" Value="Виконано">
+                                        <Setter TargetName="StatusBorder" Property="Background" Value="#10B981"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger Binding="{Binding Status}" Value="Скасовано">
+                                        <Setter TargetName="StatusBorder" Property="Background" Value="#EF4444"/>
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="Початок"
+                                        Binding="{Binding OrderDate}"
+                                        Width="115"/>
+
+                    <DataGridTextColumn Header="Кінець"
+                                        Binding="{Binding EndDate}"
+                                        Width="115"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>
+    

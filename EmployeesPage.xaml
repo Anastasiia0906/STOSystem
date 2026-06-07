@@ -1,0 +1,230 @@
+﻿<Page x:Class="STOSystem.EmployeesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:local="clr-namespace:STOSystem"
+      mc:Ignorable="d"
+      Background="#C8D6E5">
+
+    <Page.Resources>
+        <Style x:Key="TopButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Background" Value="#54A0FF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource TopButtonStyle}">
+            <Setter Property="Background" Value="#2E5A88"/>
+        </Style>
+
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="16"/>
+        </Style>
+
+        <Style x:Key="StyledDataGrid" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1E2A38"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="GridLinesVisibility" Value="None"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F4F8FC"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="CanUserResizeRows" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="RowHeight" Value="42"/>
+            <Setter Property="ColumnHeaderHeight" Value="45"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style x:Key="StyledDataGridColumnHeader" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#54A0FF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#54A0FF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="StyledDataGridRow" TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1E2A38"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#EAF4FF"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#D6E9FF"/>
+                    <Setter Property="Foreground" Value="#0F172A"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="StyledDataGridCell" TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,18">
+            <TextBlock Text="Працівники"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="#1E2A38"
+                       VerticalAlignment="Center"
+                       DockPanel.Dock="Left"/>
+
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button Name="RefreshEmployeesButton"
+                        Content="Оновити"
+                        Width="120"
+                        Style="{StaticResource TopButtonStyle}"
+                        Click="RefreshEmployeesButton_Click"/>
+
+                <Button Name="ToggleAddEmployeeButton"
+                        Content="Додати працівника"
+                        Width="170"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="ToggleAddEmployeeButton_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,15">
+            <DockPanel>
+                <TextBlock Text="Пошук:"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           Foreground="#334155"
+                           Margin="0,0,10,0"/>
+
+                <Button Name="ClearSearchButton"
+                        Content="Очистити"
+                        Width="110"
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="10,0,0,0"
+                        Click="ClearSearchButton_Click"/>
+
+                <TextBox Name="SearchTextBox"
+                         Height="34"
+                         FontSize="14"
+                         Padding="10,4"
+                         TextChanged="SearchTextBox_TextChanged"/>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,15">
+            <GroupBox Name="AddEmployeeGroupBox"
+                      Header="Новий працівник"
+                      BorderThickness="0"
+                      Background="Transparent"
+                      Visibility="Collapsed">
+                <Grid Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="220"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Прізвище:" Grid.Row="0" Grid.Column="0" Margin="5" VerticalAlignment="Center"/>
+                    <TextBox Name="LastNameTextBox" Grid.Row="0" Grid.Column="1" Margin="5"/>
+
+                    <TextBlock Text="Ім'я:" Grid.Row="0" Grid.Column="2" Margin="5" VerticalAlignment="Center"/>
+                    <TextBox Name="FirstNameTextBox" Grid.Row="0" Grid.Column="3" Margin="5"/>
+
+                    <TextBlock Text="По батькові:" Grid.Row="1" Grid.Column="0" Margin="5" VerticalAlignment="Center"/>
+                    <TextBox Name="MiddleNameTextBox" Grid.Row="1" Grid.Column="1" Margin="5"/>
+
+                    <TextBlock Text="Посада:" Grid.Row="1" Grid.Column="2" Margin="5" VerticalAlignment="Center"/>
+                    <TextBox Name="PositionTextBox" Grid.Row="1" Grid.Column="3" Margin="5"/>
+
+                    <TextBlock Text="Телефон:" Grid.Row="2" Grid.Column="0" Margin="5" VerticalAlignment="Center"/>
+                    <TextBox Name="PhoneTextBox" Grid.Row="2" Grid.Column="1" Margin="5"/>
+
+                    <TextBlock Text="Дата прийому:" Grid.Row="2" Grid.Column="2" Margin="5" VerticalAlignment="Center"/>
+                    <DatePicker Name="HireDatePicker" Grid.Row="2" Grid.Column="3" Margin="5"/>
+
+                    <StackPanel Grid.Row="3"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="4"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Margin="5,15,5,5">
+                        <Button Name="AddEmployeeButton"
+                                Content="Зберегти працівника"
+                                Width="180"
+                                Style="{StaticResource TopButtonStyle}"
+                                Click="AddEmployeeButton_Click"/>
+
+                        <Button Name="CancelAddEmployeeButton"
+                                Content="Скасувати"
+                                Width="120"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Click="CancelAddEmployeeButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+        </Border>
+
+        <Border Grid.Row="3" Style="{StaticResource CardBorderStyle}">
+            <DataGrid Name="EmployeesDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      Style="{StaticResource StyledDataGrid}"
+                      ColumnHeaderStyle="{StaticResource StyledDataGridColumnHeader}"
+                      RowStyle="{StaticResource StyledDataGridRow}"
+                      CellStyle="{StaticResource StyledDataGridCell}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding EmployeeId}" Width="60"/>
+                    <DataGridTextColumn Header="Прізвище" Binding="{Binding LastName}" Width="140"/>
+                    <DataGridTextColumn Header="Ім'я" Binding="{Binding FirstName}" Width="140"/>
+                    <DataGridTextColumn Header="По батькові" Binding="{Binding MiddleName}" Width="150"/>
+                    <DataGridTextColumn Header="Посада" Binding="{Binding Position}" Width="160"/>
+                    <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="140"/>
+                    <DataGridTextColumn Header="Дата прийому" Binding="{Binding HireDate}" Width="160"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>

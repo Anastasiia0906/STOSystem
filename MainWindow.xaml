@@ -1,0 +1,399 @@
+﻿<Window x:Class="STOSystem.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Система обліку роботи СТО"
+        Height="780" Width="1280"
+        WindowStartupLocation="CenterScreen"
+        Background="#C8D6E5">
+
+    <Window.Resources>
+
+        <Style x:Key="MenuButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Margin" Value="0,6,0,6"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#3B6EA5"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="16,0,0,0"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BtnBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="14"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#54A0FF"/>
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="1.03" ScaleY="1.03"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="RoundedBlueButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Background" Value="#54A0FF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BtnBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#2F86E6"/>
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="1.04" ScaleY="1.04"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="HoverCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="1.025" ScaleY="1.025"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CardTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="#5B6B7E"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="CardValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="Foreground" Value="#1E2A38"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+        </Style>
+
+        <Style x:Key="BigTileButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#1E2A38"/>
+            <Setter Property="Background" Value="#EAF3FB"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="TileBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="18"
+                                Padding="16">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="TileBorder" Property="Background" Value="#DCEEFF"/>
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="1.04" ScaleY="1.04"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#2E5A88">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="90"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
+                    <TextBlock Text="⚙" FontSize="28" Foreground="White" VerticalAlignment="Center"/>
+                    <TextBlock Text="АвтоСТО"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               Margin="12,0,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="15,10,15,10">
+                    <Button Content="Головна" Style="{StaticResource MenuButtonStyle}" Click="HomeButton_Click"/>
+                    <Button Content="Клієнти" Style="{StaticResource MenuButtonStyle}" Click="ClientsButton_Click"/>
+                    <Button Content="Автомобілі" Style="{StaticResource MenuButtonStyle}" Click="CarsButton_Click"/>
+                    <Button Content="Працівники" Style="{StaticResource MenuButtonStyle}" Click="EmployeesButton_Click"/>
+                    <Button Content="Послуги" Style="{StaticResource MenuButtonStyle}" Click="ServicesButton_Click"/>
+                    <Button Content="Замовлення" Style="{StaticResource MenuButtonStyle}" Click="OrdersButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="20">
+
+            <ScrollViewer x:Name="HomeDashboard"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Система обліку роботи СТО"
+                                       FontSize="32"
+                                       FontWeight="Bold"
+                                       Foreground="#1E2A38"/>
+                            <TextBlock Text="Інформаційна система для обліку клієнтів, авто, працівників, послуг та замовлень"
+                                       FontSize="15"
+                                       Foreground="#4F5F73"
+                                       Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,16">
+                        <Border Style="{StaticResource HoverCardStyle}" Margin="0,0,12,0">
+                            <StackPanel>
+                                <TextBlock Text="Клієнти" Style="{StaticResource CardTitleStyle}"/>
+                                <TextBlock x:Name="ClientsCountText" Text="0" Style="{StaticResource CardValueStyle}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource HoverCardStyle}" Margin="0,0,12,0">
+                            <StackPanel>
+                                <TextBlock Text="Автомобілі" Style="{StaticResource CardTitleStyle}"/>
+                                <TextBlock x:Name="CarsCountText" Text="0" Style="{StaticResource CardValueStyle}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource HoverCardStyle}" Margin="0,0,12,0">
+                            <StackPanel>
+                                <TextBlock Text="Працівники" Style="{StaticResource CardTitleStyle}"/>
+                                <TextBlock x:Name="EmployeesCountText" Text="0" Style="{StaticResource CardValueStyle}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource HoverCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Замовлення" Style="{StaticResource CardTitleStyle}"/>
+                                <TextBlock x:Name="OrdersCountCardText" Text="0" Style="{StaticResource CardValueStyle}"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.8*"/>
+                            <ColumnDefinition Width="1.4*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0"
+                                Style="{StaticResource HoverCardStyle}"
+                                Padding="18"
+                                Margin="0,0,15,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="Основні модулі системи"
+                                           FontSize="24"
+                                           FontWeight="Bold"
+                                           Foreground="#1E2A38"
+                                           Margin="0,0,0,16"/>
+
+                                <UniformGrid Grid.Row="1" Columns="2" Rows="3">
+                                    <Button Content="Клієнти" Style="{StaticResource BigTileButtonStyle}" Click="ClientsButton_Click"/>
+                                    <Button Content="Автомобілі" Style="{StaticResource BigTileButtonStyle}" Click="CarsButton_Click"/>
+                                    <Button Content="Працівники" Style="{StaticResource BigTileButtonStyle}" Click="EmployeesButton_Click"/>
+                                    <Button Content="Послуги" Style="{StaticResource BigTileButtonStyle}" Click="ServicesButton_Click"/>
+                                    <Button Content="Замовлення" Style="{StaticResource BigTileButtonStyle}" Click="OrdersButton_Click"/>
+
+                                    <Border Background="#54A0FF" CornerRadius="18" Margin="8">
+                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                            <TextBlock Text="СТО Dashboard"
+                                                       FontSize="22"
+                                                       FontWeight="Bold"
+                                                       Foreground="White"/>
+                                            <TextBlock Text="Курсова робота"
+                                                       FontSize="14"
+                                                       Foreground="#EAF4FF"
+                                                       Margin="0,6,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </UniformGrid>
+                            </Grid>
+                        </Border>
+
+                        <StackPanel Grid.Column="1">
+                            <Border Style="{StaticResource HoverCardStyle}"
+                                    Padding="18"
+                                    Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="Сьогоднішній статус"
+                                               FontSize="22"
+                                               FontWeight="Bold"
+                                               Foreground="#1E2A38"
+                                               Margin="0,0,0,10"/>
+
+                                    <TextBlock x:Name="ActiveOrdersText"
+                                               Text="• Активні замовлення: 0"
+                                               FontSize="15"
+                                               Foreground="#334155"
+                                               Margin="0,3"/>
+
+                                    <TextBlock x:Name="CompletedOrdersText"
+                                               Text="• Виконані замовлення: 0"
+                                               FontSize="15"
+                                               Foreground="#334155"
+                                               Margin="0,3"/>
+
+                                    <TextBlock x:Name="WaitingOrdersText"
+                                               Text="• Очікують виконання: 0"
+                                               FontSize="15"
+                                               Foreground="#334155"
+                                               Margin="0,3"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#54A0FF"
+                                    CornerRadius="22"
+                                    Padding="18"
+                                    Margin="0,0,0,12"
+                                    RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                </Border.RenderTransform>
+
+                                <StackPanel>
+                                    <TextBlock Text="Інформація"
+                                               FontSize="22"
+                                               FontWeight="Bold"
+                                               Foreground="White"
+                                               Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="Це стартова панель системи обліку роботи СТО. Тут зібрані основні модулі програми та загальна інформація для швидкого доступу."
+                                               TextWrapping="Wrap"
+                                               FontSize="15"
+                                               Foreground="White"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource HoverCardStyle}"
+                                    Padding="18">
+                                <StackPanel>
+                                    <TextBlock Text="Фінанси"
+                                               FontSize="22"
+                                               FontWeight="Bold"
+                                               Foreground="#1E2A38"
+                                               Margin="0,0,0,10"/>
+
+                                    <TextBlock x:Name="TotalIncomeText"
+                                               Text="Загальний дохід: 0 грн"
+                                               FontSize="15"
+                                               Foreground="#334155"
+                                               Margin="0,3"/>
+
+                                    <TextBlock x:Name="OrdersCountText"
+                                               Text="Кількість замовлень: 0"
+                                               FontSize="15"
+                                               Foreground="#334155"
+                                               Margin="0,3"/>
+
+                                    <TextBlock x:Name="AverageOrderText"
+                                               Text="Середній чек: 0 грн"
+                                               FontSize="15"
+                                               Foreground="#334155"
+                                               Margin="0,3"/>
+
+                                    <Button Content="Детальніше"
+                                            Width="130"
+                                            Height="36"
+                                            Margin="0,12,0,0"
+                                            HorizontalAlignment="Left"
+                                            Style="{StaticResource RoundedBlueButtonStyle}"
+                                            Click="FinanceButton_Click"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </ScrollViewer>
+
+            <Frame x:Name="MainFrame"
+                   Visibility="Collapsed"
+                   NavigationUIVisibility="Hidden"
+                   Background="Transparent"/>
+        </Grid>
+    </Grid>
+</Window>
